@@ -1,0 +1,161 @@
+---
+/**
+ * ABOUT US (the home page, at the site root)
+ * Edit the wording inside the clearly marked sections below.
+ * The "What we focus on" cards and the "Our chapters" list are edited in src/data/site.ts.
+ */
+import { Image } from "astro:assets";
+import logo from "../assets/brand/puckitforward-logo.jpg";
+import SiteLayout from "../layouts/SiteLayout.astro";
+import Button from "../components/Button.astro";
+import { chapters, focusAreas } from "../data/site";
+
+const listFormat = new Intl.ListFormat("en-CA", { style: "long", type: "conjunction" });
+---
+
+<SiteLayout
+  title="About Us"
+  description="PuckItForward is a student-led initiative working to make hockey more accessible for young people, regardless of their financial circumstances."
+>
+  <!-- ============ INTRO ============ -->
+  <section class="intro">
+    <div class="container intro-inner">
+      <div class="intro-text">
+        <h1>About Us</h1>
+        <p class="lead">
+          PuckItForward is a student-led initiative dedicated to making hockey more accessible for
+          young people. Through equipment donations, fundraising, and community partnerships, we aim
+          to give more young people the opportunity to play hockey, regardless of their financial
+          circumstances.
+        </p>
+        <div class="btn-group">
+          <Button href="/our-team/#contact" variant="primary">Get in touch</Button>
+          <Button href="/media-news/" variant="secondary">Media/News</Button>
+        </div>
+      </div>
+      <Image
+        class="intro-logo"
+        src={logo}
+        alt="PuckItForward logo"
+        widths={[320, 480]}
+        sizes="(max-width: 48rem) 240px, 320px"
+        loading="eager"
+        fetchpriority="high"
+      />
+    </div>
+  </section>
+
+  <!-- ============ WHAT WE FOCUS ON ============ -->
+  <section class="band band-alt" aria-labelledby="focus-heading">
+    <div class="container">
+      <h2 id="focus-heading" class="section-heading">What we focus on</h2>
+      <ul class="focus-grid" role="list">
+        {
+          focusAreas.map((area) => (
+            <li class="focus-card card">
+              <h3>{area.title}</h3>
+              <p>{area.description}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ OUR CHAPTERS (edit the list in src/data/site.ts) ============ -->
+  {
+    chapters.length > 0 && (
+      <section class="band" aria-labelledby="chapters-heading">
+        <div class="container">
+          <h2 id="chapters-heading" class="section-heading">Our chapters</h2>
+          <ul class="chapter-list" role="list">
+            {chapters.map((chapter) => (
+              <li class="chapter card">
+                <h3>{chapter.name}</h3>
+                {chapter.people.length > 0 && <p>Run by {listFormat.format(chapter.people)}</p>}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    )
+  }
+</SiteLayout>
+
+<style>
+  .intro {
+    background: #ffffff; /* the logo file has a white background */
+    padding-block: clamp(var(--space-7), 7vw, var(--space-9));
+  }
+
+  .intro-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: var(--space-7);
+  }
+
+  .intro-text {
+    display: grid;
+    gap: var(--space-5);
+  }
+
+  .intro-text h1::after {
+    content: "";
+    display: block;
+    width: 3.5rem;
+    height: 4px;
+    margin-top: var(--space-3);
+    border-radius: 2px;
+    background: var(--blue-500);
+  }
+
+  .intro-logo {
+    width: 320px;
+    height: auto;
+  }
+
+  .focus-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+    gap: var(--space-5);
+  }
+
+  .focus-card {
+    padding: var(--space-5) var(--space-5) var(--space-6);
+    border-top: 4px solid var(--blue-500);
+  }
+
+  .focus-card h3 {
+    margin-bottom: var(--space-2);
+  }
+
+  .chapter-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+    gap: var(--space-4);
+  }
+
+  .chapter {
+    padding: var(--space-4) var(--space-5);
+    border-left: 4px solid var(--blue-500);
+  }
+
+  .chapter p {
+    margin-top: var(--space-1);
+    color: var(--muted);
+  }
+
+  @media (max-width: 48rem) {
+    .intro-inner {
+      grid-template-columns: 1fr;
+      gap: var(--space-5);
+    }
+
+    .intro-logo {
+      order: -1;
+      width: 200px;
+      margin-inline: auto;
+    }
+  }
+</style>

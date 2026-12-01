@@ -1,0 +1,40 @@
+---
+interface Props {
+  /** The page's main heading (the only h1 on the page). */
+  title: string;
+  /** Optional sentence under the heading. */
+  lead?: string;
+}
+
+const { title, lead } = Astro.props;
+---
+
+<section class="page-intro">
+  <div class="container">
+    <h1>{title}</h1>
+    {lead && <p class="lead">{lead}</p>}
+    <slot />
+  </div>
+</section>
+
+<style>
+  .page-intro {
+    padding-block: clamp(var(--space-7), 6vw, var(--space-8)) clamp(var(--space-6), 4vw, var(--space-7));
+    background: var(--surface-alt);
+    border-bottom: 1px solid var(--border);
+  }
+
+  h1::after {
+    content: "";
+    display: block;
+    width: 3.5rem;
+    height: 4px;
+    margin-top: var(--space-3);
+    border-radius: 2px;
+    background: var(--blue-500);
+  }
+
+  .lead {
+    margin-top: var(--space-4);
+  }
+</style>

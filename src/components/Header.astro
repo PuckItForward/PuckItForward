@@ -1,0 +1,145 @@
+---
+import { Image } from "astro:assets";
+import mark from "../assets/brand/puckitforward-mark.png";
+import { nav, site } from "../data/site";
+import { isCurrentPath, withBase } from "../lib/url";
+
+const currentPath = Astro.url.pathname;
+---
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href={withBase("/")}>
+      <Image src={mark} alt="" width={44} height={44} densities={[1, 2]} loading="eager" />
+      <span class="brand-name">{site.name}</span>
+    </a>
+
+    <nav aria-label="Main">
+      <ul class="nav-list" role="list">
+        {
+          nav.map((item) => {
+            const current = isCurrentPath(currentPath, item.href);
+            return (
+              <li>
+                <a
+                  class="nav-link"
+                  href={withBase(item.href)}
+                  aria-current={current ? "page" : undefined}
+                >
+                  {item.label}
+                </a>
+              </li>
+            );
+          })
+        }
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .header-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2) var(--space-5);
+    padding-block: var(--space-3);
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-3);
+    min-height: 44px;
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .brand:hover {
+    color: var(--ink);
+  }
+
+  .brand img {
+    width: 44px;
+    height: 44px;
+  }
+
+  .brand-name {
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: 0.005em;
+  }
+
+  .nav-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1) var(--space-2);
+  }
+
+  .nav-link {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: var(--space-2) var(--space-3);
+    color: var(--charcoal);
+    font-weight: 500;
+    text-decoration: none;
+  }
+
+  .nav-link:hover {
+    color: var(--blue-700);
+  }
+
+  .nav-link::after {
+    content: "";
+    position: absolute;
+    left: var(--space-3);
+    right: var(--space-3);
+    bottom: 2px;
+    height: 3px;
+    border-radius: 2px;
+    background: transparent;
+  }
+
+  .nav-link:hover::after {
+    background: var(--border);
+  }
+
+  .nav-link[aria-current="page"] {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .nav-link[aria-current="page"]::after {
+    background: var(--blue-500);
+  }
+
+  @media (max-width: 40rem) {
+    .header-inner {
+      justify-content: center;
+    }
+
+    .nav-list {
+      justify-content: center;
+      gap: 0;
+    }
+
+    .nav-link {
+      padding-inline: var(--space-2);
+      font-size: 1rem;
+    }
+
+    .nav-link::after {
+      left: var(--space-2);
+      right: var(--space-2);
+    }
+  }
+</style>

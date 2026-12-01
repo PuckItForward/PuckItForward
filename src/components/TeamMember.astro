@@ -1,0 +1,101 @@
+---
+import { Picture } from "astro:assets";
+import type { TeamMember } from "../data/team";
+import { missingMediaMessage, resolveMedia } from "../lib/media";
+
+interface Props {
+  member: TeamMember;
+  headingLevel?: 2 | 3;
+}
+
+const { member, headingLevel = 2 } = Astro.props;
+const Heading = headingLevel === 2 ? "h2" : "h3";
+
+const where = `Team member "${member.name}" (src/data/team.ts)`;
+let photo = undefined;
+if (member.photo) {
+  if (!member.photo.alt?.trim()) {
+    throw new Error(`${where}: the photo needs "alt" text, e.g. "Headshot of ${member.name}".`);
+  }
+  photo = resolveMedia(member.photo.file);
+  if (!photo) throw new Error(missingMediaMessage(member.photo.file, where));
+}
+
+const initials = member.name
+  .split(/\s+/)
+  .filter(Boolean)
+  .map((part) => part[0]?.toUpperCase() ?? "")
+  .filter((_, i, all) => i === 0 || i === all.length - 1)
+  .join("");
+---
+
+<article class="member card">
+  {
+    photo && member.photo ? (
+      <Picture
+        class="avatar"
+        src={photo}
+        alt={member.photo.alt}
+        formats={["avif", "webp"]}
+        width={128}
+        height={128}
+        densities={[1, 2]}
+        fit="cover"
+      />
+    ) : (
+      <span class="avatar monogram" aria-hidden="true">
+        {initials}
+      </span>
+    )
+  }
+  <Heading class="member-name">{member.name}</Heading>
+  {member.role && <p class="member-role">{member.role}</p>}
+  {member.bio && <p class="member-bio">{member.bio}</p>}
+</article>
+
+<style>
+  .member {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-2);
+    height: 100%;
+    padding: var(--space-6) var(--space-5);
+    text-align: center;
+    border-top: 4px solid var(--blue-500);
+  }
+
+  .avatar {
+    width: 6rem;
+    height: 6rem;
+    margin-bottom: var(--space-2);
+    border-radius: 50%;
+    object-fit: cover;
+  }
+
+  .monogram {
+    display: grid;
+    place-items: center;
+    background: var(--blue-50);
+    border: 2px solid var(--blue-500);
+    color: var(--blue-700);
+    font-family: var(--font-heading);
+    font-size: 2rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+  }
+
+  .member-name {
+    font-size: var(--text-h3);
+    font-weight: 700;
+  }
+
+  .member-role {
+    color: var(--blue-700);
+    font-weight: 600;
+  }
+
+  .member-bio {
+    color: var(--muted);
+  }
+</style>

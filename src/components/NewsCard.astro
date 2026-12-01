@@ -1,0 +1,106 @@
+---
+import { Picture } from "astro:assets";
+import type { NewsPost } from "../lib/feed";
+import { formatDate } from "../lib/date";
+import { responsiveWidths } from "../lib/media";
+
+interface Props {
+  post: NewsPost;
+  headingLevel?: 2 | 3;
+}
+
+const { post, headingLevel = 2 } = Astro.props;
+const Heading = headingLevel === 2 ? "h2" : "h3";
+const single = post.images.length === 1;
+const sizes = single
+  ? "(max-width: 70rem) 100vw, 68rem"
+  : "(max-width: 40rem) 100vw, (max-width: 70rem) 50vw, 34rem";
+---
+
+<article class="news card" id={post.id} aria-labelledby={`${post.id}-title`}>
+  <header class="news-header">
+    <Heading class="news-title" id={`${post.id}-title`}>{post.title}</Heading>
+    <time class="news-date" datetime={post.date}>{formatDate(post.date)}</time>
+  </header>
+
+  <div class="news-text">
+    <p class="news-summary">{post.summary}</p>
+    {post.body.map((paragraph) => <p>{paragraph}</p>)}
+  </div>
+
+  <div class:list={["news-images", { "news-images-grid": !single }]}>
+    {
+      post.images.map((img) => (
+        <figure>
+          <Picture
+            src={img.src}
+            alt={img.alt}
+            formats={["avif", "webp"]}
+            widths={responsiveWidths(img.src, [480, 800, 1200, 1600])}
+            sizes={sizes}
+            loading="lazy"
+            decoding="async"
+          />
+        </figure>
+      ))
+    }
+  </div>
+</article>
+
+<style>
+  .news {
+    display: grid;
+    gap: var(--space-4);
+    padding: clamp(var(--space-5), 3vw, var(--space-6));
+  }
+
+  .news-title {
+    font-size: var(--text-h3);
+    font-weight: 700;
+  }
+
+  .news-date {
+    display: block;
+    margin-top: var(--space-1);
+    color: var(--muted);
+    font-size: var(--text-sm);
+    font-weight: 500;
+  }
+
+  .news-text {
+    display: grid;
+    gap: var(--space-3);
+  }
+
+  .news-summary {
+    font-size: var(--text-lead);
+    line-height: 1.55;
+  }
+
+  .news-images {
+    display: grid;
+    gap: var(--space-3);
+  }
+
+  .news-images-grid {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  }
+
+  figure :global(img) {
+    width: 100%;
+    border-radius: calc(var(--radius) - 2px);
+    background: var(--surface-alt);
+  }
+
+  /* A single image keeps its full shape (no cropping) but never gets taller than ~560px. */
+  .news-images:not(.news-images-grid) figure :global(img) {
+    width: auto;
+    max-width: 100%;
+    max-height: 35rem;
+  }
+
+  .news-images-grid figure :global(img) {
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+  }
+</style>

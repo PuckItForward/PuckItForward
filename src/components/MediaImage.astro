@@ -1,0 +1,67 @@
+---
+import { Picture } from "astro:assets";
+import type { ImageItem } from "../lib/feed";
+import { formatDate } from "../lib/date";
+import { responsiveWidths } from "../lib/media";
+
+interface Props {
+  item: ImageItem;
+}
+
+const { item } = Astro.props;
+const hasCaption = Boolean(item.caption || item.date);
+---
+
+<figure class="media-image card" id={item.id}>
+  <Picture
+    src={item.image.src}
+    alt={item.image.alt}
+    formats={["avif", "webp"]}
+    widths={responsiveWidths(item.image.src, [400, 640, 960])}
+    sizes="(max-width: 40rem) 100vw, (max-width: 70rem) 50vw, 22rem"
+    loading="lazy"
+    decoding="async"
+  />
+  {
+    hasCaption && (
+      <figcaption>
+        {item.caption && <span class="caption">{item.caption}</span>}
+        {item.date && (
+          <time class="date" datetime={item.date}>
+            {formatDate(item.date)}
+          </time>
+        )}
+      </figcaption>
+    )
+  }
+</figure>
+
+<style>
+  .media-image {
+    height: 100%;
+    overflow: hidden;
+  }
+
+  .media-image :global(img) {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    background: var(--surface-alt);
+  }
+
+  figcaption {
+    display: grid;
+    gap: var(--space-1);
+    padding: var(--space-3) var(--space-4) var(--space-4);
+    font-size: var(--text-sm);
+  }
+
+  .caption {
+    color: var(--ink);
+    font-weight: 500;
+  }
+
+  .date {
+    color: var(--muted);
+  }
+</style>

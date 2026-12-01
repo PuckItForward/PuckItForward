@@ -1,0 +1,14 @@
+---
+import { withBase } from "../lib/url";
+
+interface Props {
+  /** Internal path ("/our-team/") or full URL. Internal paths get the base path added. */
+  href: string;
+  /** "primary" = orange call to action (use sparingly); "secondary" = blue outline. */
+  variant?: "primary" | "secondary";
+}
+
+const { href, variant = "primary" } = Astro.props;
+---
+
+<a class:list={["btn", `btn-${variant}`]} href={withBase(href)}><slot /></a>

@@ -1,0 +1,25 @@
+---
+/**
+ * MEDIA/NEWS
+ * The feed content lives in src/data/feed.ts. Add items there with addFeedItem(...).
+ */
+import SiteLayout from "../layouts/SiteLayout.astro";
+import PageIntro from "../components/PageIntro.astro";
+import Feed from "../components/Feed.astro";
+import { getFeed } from "../data/feed";
+
+const items = getFeed();
+---
+
+<SiteLayout
+  title="Media/News"
+  description="News, photos, and updates from PuckItForward's fundraisers and events."
+>
+  <PageIntro title="Media/News" lead="News, photos, and updates from our fundraisers and events." />
+
+  <section class="band" aria-label="Updates">
+    <div class="container">
+      <Feed items={items} headingLevel={2} />
+    </div>
+  </section>
+</SiteLayout>

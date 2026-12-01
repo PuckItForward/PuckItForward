@@ -1,0 +1,20 @@
+---
+import SiteLayout from "../layouts/SiteLayout.astro";
+import PageIntro from "../components/PageIntro.astro";
+import Button from "../components/Button.astro";
+---
+
+<SiteLayout title="Page not found" description="The page you were looking for could not be found." noindex>
+  <PageIntro title="Page not found" lead="Sorry, we couldn't find the page you were looking for.">
+    <div class="btn-group actions">
+      <Button href="/" variant="primary">Go to About Us</Button>
+      <Button href="/media-news/" variant="secondary">Media/News</Button>
+    </div>
+  </PageIntro>
+</SiteLayout>
+
+<style>
+  .actions {
+    margin-top: var(--space-5);
+  }
+</style>

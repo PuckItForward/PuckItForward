@@ -1,0 +1,166 @@
+---
+import { Image } from "astro:assets";
+import pifLogo from "../assets/brand/puckitforward-logo.jpg";
+import partnerLogo from "../assets/brand/partner-logo.jpg";
+import { nav, site } from "../data/site";
+import { withBase } from "../lib/url";
+
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <!-- Logo band: both logo files have white backgrounds, so this band stays pure white. -->
+  <div class="logo-band">
+    <ul class="container logos" role="list">
+      <li>
+        <Image
+          class="logo logo-pif"
+          src={pifLogo}
+          alt="PuckItForward logo"
+          widths={[136, 272]}
+          sizes="(max-width: 40rem) 112px, 136px"
+          loading="lazy"
+        />
+      </li>
+      <li>
+        <Image
+          class="logo logo-partner"
+          src={partnerLogo}
+          alt="Hockey 4 Youth logo"
+          widths={[112, 224]}
+          sizes="(max-width: 40rem) 92px, 112px"
+          loading="lazy"
+        />
+      </li>
+    </ul>
+  </div>
+
+  <div class="footer-bar">
+    <div class="container footer-inner">
+      <nav aria-label="Footer">
+        <ul class="footer-nav" role="list">
+          {
+            nav.map((item) => (
+              <li>
+                <a href={withBase(item.href)}>{item.label}</a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+
+      {
+        site.contactEmail && (
+          <p class="footer-contact">
+            Contact us: <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>
+          </p>
+        )
+      }
+
+      <p class="footer-copy">&copy; {year} {site.name}</p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    margin-top: auto;
+    border-top: 2px solid var(--charcoal);
+  }
+
+  .logo-band {
+    background: #ffffff;
+    padding-block: var(--space-6);
+  }
+
+  .logos {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-6) clamp(var(--space-7), 10vw, var(--space-9));
+  }
+
+  .logo {
+    width: auto;
+  }
+
+  /* The PuckItForward file has more white space around its mark, so it is drawn a little larger. */
+  .logo-pif {
+    height: 136px;
+  }
+
+  .logo-partner {
+    height: 104px;
+  }
+
+  .footer-bar {
+    background: var(--charcoal);
+    color: #ffffff;
+    padding-block: var(--space-6);
+    font-size: var(--text-sm);
+  }
+
+  .footer-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4) var(--space-6);
+  }
+
+  .footer-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-5);
+  }
+
+  .footer-nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: #ffffff;
+    font-weight: 500;
+    text-decoration: none;
+  }
+
+  .footer-nav a:hover {
+    color: #ffffff;
+    text-decoration: underline;
+  }
+
+  .footer-contact a {
+    color: var(--blue-on-dark);
+  }
+
+  .footer-contact a:hover {
+    color: #ffffff;
+  }
+
+  .footer-copy {
+    color: #dee2e6;
+  }
+
+  .footer-bar :focus-visible {
+    box-shadow: 0 0 0 3px var(--charcoal), 0 0 0 6px var(--blue-on-dark);
+  }
+
+  @media (max-width: 40rem) {
+    .logo-pif {
+      height: 112px;
+    }
+
+    .logo-partner {
+      height: 86px;
+    }
+
+    .footer-inner {
+      flex-direction: column;
+      text-align: center;
+    }
+
+    .footer-nav {
+      justify-content: center;
+    }
+  }
+</style>

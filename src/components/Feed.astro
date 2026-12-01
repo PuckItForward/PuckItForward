@@ -1,0 +1,71 @@
+---
+import type { FeedItem } from "../lib/feed";
+import NewsCard from "./NewsCard.astro";
+import MediaImage from "./MediaImage.astro";
+
+interface Props {
+  items: FeedItem[];
+  /** Heading level for post titles, so the page's heading order stays correct. */
+  headingLevel?: 2 | 3;
+  /** Text shown under "No updates yet" when there are no items. */
+  emptyMessage?: string;
+}
+
+const {
+  items,
+  headingLevel = 2,
+  emptyMessage = "News and photos from our fundraisers and events will appear here.",
+} = Astro.props;
+const EmptyHeading = headingLevel === 2 ? "h2" : "h3";
+---
+
+{
+  items.length === 0 ? (
+    <div class="feed-empty card">
+      <EmptyHeading class="feed-empty-title">No updates yet</EmptyHeading>
+      <p>{emptyMessage}</p>
+    </div>
+  ) : (
+    <ul class="feed" role="list">
+      {items.map((item) =>
+        item.type === "news" ? (
+          <li class="feed-item feed-item-news">
+            <NewsCard post={item} headingLevel={headingLevel} />
+          </li>
+        ) : (
+          <li class="feed-item feed-item-image">
+            <MediaImage item={item} />
+          </li>
+        ),
+      )}
+    </ul>
+  )
+}
+
+<style>
+  .feed {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
+    gap: var(--space-5);
+  }
+
+  /* News posts take the full row; single images fill the grid around them. */
+  .feed-item-news {
+    grid-column: 1 / -1;
+  }
+
+  .feed-empty {
+    max-width: 40rem;
+    padding: var(--space-6);
+    border-left: 4px solid var(--blue-500);
+  }
+
+  .feed-empty-title {
+    font-size: var(--text-h3);
+    margin-bottom: var(--space-2);
+  }
+
+  .feed-empty p {
+    color: var(--muted);
+  }
+</style>
