@@ -21,6 +21,7 @@ The PuckItForward website, built with [Astro](https://astro.build) as a static s
 | Our Team page text / contact wording | `src/pages/our-team.astro` |
 | Colours, fonts, spacing | `src/styles/global.css` (the `:root` tokens at the top) |
 | Logos | `src/assets/brand/` |
+| Footer logos (add, remove or reorder) | `src/components/Footer.astro` (files in `src/assets/brand/`) |
 
 ### Add a news post or a photo
 

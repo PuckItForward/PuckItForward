@@ -2,6 +2,7 @@
 import { Image } from "astro:assets";
 import pifLogo from "../assets/brand/puckitforward-logo.jpg";
 import partnerLogo from "../assets/brand/partner-logo.jpg";
+import streetsvilleLogo from "../assets/brand/streetsville-arena-logo.png";
 import { nav, site } from "../data/site";
 import { withBase } from "../lib/url";
 
@@ -9,7 +10,7 @@ const year = new Date().getFullYear();
 ---
 
 <footer class="site-footer">
-  <!-- Logo band: both logo files have white backgrounds, so this band stays pure white. -->
+  <!-- Logo band: logo files have white or transparent backgrounds, so this band stays pure white. -->
   <div class="logo-band">
     <ul class="container logos" role="list">
       <li>
@@ -29,6 +30,16 @@ const year = new Date().getFullYear();
           alt="Hockey 4 Youth logo"
           widths={[112, 224]}
           sizes="(max-width: 40rem) 92px, 112px"
+          loading="lazy"
+        />
+      </li>
+      <li>
+        <Image
+          class="logo logo-arena"
+          src={streetsvilleLogo}
+          alt="Streetsville Arena, Vic Johnston Community Centre logo"
+          widths={[161, 322]}
+          sizes="(max-width: 40rem) 150px, 176px"
           loading="lazy"
         />
       </li>
@@ -94,6 +105,12 @@ const year = new Date().getFullYear();
     height: 104px;
   }
 
+  /* A wide wordmark looks bigger than a square badge at the same height, so it is
+     sized by visual weight (about 176px wide) rather than matched by height. */
+  .logo-arena {
+    height: 83px;
+  }
+
   .footer-bar {
     background: var(--charcoal);
     color: #ffffff;
@@ -152,6 +169,10 @@ const year = new Date().getFullYear();
 
     .logo-partner {
       height: 86px;
+    }
+
+    .logo-arena {
+      height: 70px;
     }
 
     .footer-inner {
