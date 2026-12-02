@@ -5,8 +5,6 @@ The PuckItForward website, built with [Astro](https://astro.build) as a static s
 - **Live site:** https://puckitforward.github.io/
 - **Pages:** Home, About Us, Media/News, Our Team
 
-There is no admin panel or login. All content lives in the source files listed below. To change the site, edit a file, then commit and push. The site rebuilds and goes live automatically in about 1–2 minutes.
-
 > **This repository is public.** Anything committed, including its history, can be seen by anyone. Never commit personal email addresses, phone numbers, draft documents, or photos without consent.
 
 ---
@@ -96,9 +94,3 @@ Requires **Node.js 22.23.4 or newer** (Node 24 LTS recommended; see `.node-versi
 | `npm run preview` | Serve the built `dist/` folder locally |
 
 If your system Node is older and you use [fnm](https://github.com/Schniz/fnm), run `fnm use` in this folder first. It reads `.node-version`.
-
-## Deployment
-
-`.github/workflows/deploy.yml` builds and deploys on every push to `main`. One-time setup in the repository: **Settings → Pages → Source → GitHub Actions**.
-
-The repository is named `puckitforward.github.io`, which makes it the organization's main GitHub Pages site, served at the root: `https://puckitforward.github.io/`. Keep that exact name. Renaming the repository moves the site to `https://puckitforward.github.io/<new-name>/`, and then `BASE` in `astro.config.mjs` must be changed to `"/<new-name>"`.
