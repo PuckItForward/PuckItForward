@@ -12,22 +12,6 @@ export const site = {
   contactEmail: "puckitforward@gmail.com" as string | null,
 };
 
-export interface Chapter {
-  /** School or place where the chapter runs. */
-  name: string;
-  /** People running the chapter, in display order. */
-  people: string[];
-}
-
-/**
- * The "Our chapters" list on the About Us page, in display order.
- * Add a chapter by adding a line, e.g. { name: "Another School", people: ["First Last"] }.
- * The section is hidden if this list is empty.
- */
-export const chapters: Chapter[] = [
-  { name: "St. Aloysius Gonzaga", people: ["Aryan Moorthy", "William Li"] },
-];
-
 export interface NavItem {
   label: string;
   /** Path inside the site, starting with "/". Base paths are added automatically. */

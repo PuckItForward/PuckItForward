@@ -25,6 +25,6 @@ Thumbs.db
 .idea/
 .claude/launch.json
 
-# Never commit draft source material (the repo is public)
+# Never commit draft source material or planning notes (the repo is public)
 *.pdf
-PLAN.md
+/PLAN.md

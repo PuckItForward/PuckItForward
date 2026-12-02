@@ -17,7 +17,7 @@ There is no admin panel or login. All content lives in the source files listed b
 |---|---|
 | Media/News posts and photos | `src/data/feed.ts` (images go in `src/assets/media/`) |
 | Team members (names, titles, bios, photos) | `src/data/team.ts` |
-| Contact email, navigation, About Us focus cards, chapters list | `src/data/site.ts` |
+| Contact email, navigation, About Us focus cards | `src/data/site.ts` |
 | About Us page text | `src/pages/index.astro` |
 | Our Team page text / contact wording | `src/pages/our-team.astro` |
 | Colours, fonts, spacing | `src/styles/global.css` (the `:root` tokens at the top) |
