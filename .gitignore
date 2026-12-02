@@ -27,3 +27,4 @@ Thumbs.db
 
 # Never commit draft source material (the repo is public)
 *.pdf
+PLAN.md

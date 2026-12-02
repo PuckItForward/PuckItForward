@@ -25,7 +25,7 @@ export interface Chapter {
  * The section is hidden if this list is empty.
  */
 export const chapters: Chapter[] = [
-  { name: "St. Aloysius Gonzaga", people: ["Aryan Moorthy"] },
+  { name: "St. Aloysius Gonzaga", people: ["Aryan Moorthy", "William Li"] },
 ];
 
 export interface NavItem {

@@ -130,9 +130,10 @@ const listFormat = new Intl.ListFormat("en-CA", { style: "long", type: "conjunct
     margin-bottom: var(--space-2);
   }
 
+  /* Wide enough for "Run by" + two medium-length names on one line. */
   .chapter-list {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 32rem), 32rem));
     gap: var(--space-4);
   }
 
