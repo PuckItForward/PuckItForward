@@ -132,14 +132,15 @@ const currentPath = Astro.url.pathname;
       gap: 0;
     }
 
+    /* Four links on one row on phones. */
     .nav-link {
-      padding-inline: var(--space-2);
-      font-size: 1rem;
+      padding-inline: 0.375rem;
+      font-size: 0.9375rem;
     }
 
     .nav-link::after {
-      left: var(--space-2);
-      right: var(--space-2);
+      left: 0.375rem;
+      right: 0.375rem;
     }
   }
 </style>

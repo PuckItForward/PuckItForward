@@ -20,7 +20,8 @@ export interface NavItem {
 
 /** Main navigation, in display order. The footer uses the same list. */
 export const nav: NavItem[] = [
-  { label: "About Us", href: "/" },
+  { label: "Home", href: "/" },
+  { label: "About Us", href: "/about/" },
   { label: "Media/News", href: "/media-news/" },
   { label: "Our Team", href: "/our-team/" },
 ];

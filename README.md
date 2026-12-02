@@ -3,7 +3,7 @@
 The PuckItForward website, built with [Astro](https://astro.build) as a static site and published with GitHub Pages.
 
 - **Live site:** https://puckitforward.github.io/
-- **Pages:** About Us (home), Media/News, Our Team
+- **Pages:** Home, About Us, Media/News, Our Team
 
 There is no admin panel or login. All content lives in the source files listed below. To change the site, edit a file, then commit and push. The site rebuilds and goes live automatically in about 1–2 minutes.
 
@@ -18,7 +18,8 @@ There is no admin panel or login. All content lives in the source files listed b
 | Media/News posts and photos | `src/data/feed.ts` (images go in `src/assets/media/`) |
 | Team members (names, titles, bios, photos) | `src/data/team.ts` |
 | Contact email, navigation, About Us focus cards | `src/data/site.ts` |
-| About Us page text | `src/pages/index.astro` |
+| Home page headline, buttons and photo | `src/pages/index.astro` (photo file: `src/assets/hero/`) |
+| About Us page text | `src/pages/about.astro` |
 | Our Team page text / contact wording | `src/pages/our-team.astro` |
 | Colours, fonts, spacing | `src/styles/global.css` (the `:root` tokens at the top) |
 | Logos | `src/assets/brand/` |

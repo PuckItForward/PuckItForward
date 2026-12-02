@@ -46,7 +46,9 @@
 
   /* Shape */
   --radius: 8px;
+  --radius-lg: 16px; /* large media such as the home page photo */
   --shadow-sm: 0 1px 2px rgb(33 37 41 / 0.06), 0 1px 3px rgb(33 37 41 / 0.05);
+  --shadow-lg: 0 1px 2px rgb(33 37 41 / 0.06), 0 20px 40px -18px rgb(33 37 41 / 0.3);
   --container: 70rem; /* 1120px */
   --focus-ring: 0 0 0 3px var(--surface), 0 0 0 6px var(--blue-500);
 }

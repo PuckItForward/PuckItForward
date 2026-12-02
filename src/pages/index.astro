@@ -1,124 +1,127 @@
 ---
 /**
- * ABOUT US (the home page, at the site root)
- * Edit the wording inside the clearly marked sections below.
- * The three "What we focus on" cards are edited in src/data/site.ts.
+ * HOME (hero page, at the site root)
+ * One headline sentence, three buttons, and a hero photo.
+ * Photo: "Hockey Rink Castren Sports Centre Oulu" by Estormiz, Wikimedia Commons, CC0
+ * (public domain, no credit required). To change it, replace src/assets/hero/hockey-rink-aerial.jpg
+ * (or import a different file below) and update the alt text.
  */
-import { Image } from "astro:assets";
-import logo from "../assets/brand/puckitforward-logo.jpg";
+import { Picture } from "astro:assets";
 import SiteLayout from "../layouts/SiteLayout.astro";
 import Button from "../components/Button.astro";
-import { focusAreas } from "../data/site";
+import heroPhoto from "../assets/hero/hockey-rink-aerial.jpg";
+
+const headline =
+  "Empowering the next generation of hockey players by making equipment accessible to all.";
 ---
 
-<SiteLayout
-  title="About Us"
-  description="PuckItForward is a student-led initiative working to make hockey more accessible for young people, regardless of their financial circumstances."
->
-  <!-- ============ INTRO ============ -->
-  <section class="intro">
-    <div class="container intro-inner">
-      <div class="intro-text">
-        <h1>About Us</h1>
-        <p class="lead">
-          PuckItForward is a student-led initiative dedicated to making hockey more accessible for
-          young people. Through equipment donations, fundraising, and community partnerships, we aim
-          to give more young people the opportunity to play hockey, regardless of their financial
-          circumstances.
-        </p>
-        <div class="btn-group">
-          <Button href="/our-team/#contact" variant="primary">Get in touch</Button>
-          <Button href="/media-news/" variant="secondary">Media/News</Button>
-        </div>
-      </div>
-      <Image
-        class="intro-logo"
-        src={logo}
-        alt="PuckItForward logo"
-        widths={[320, 480]}
-        sizes="(max-width: 48rem) 240px, 320px"
-        loading="eager"
-        fetchpriority="high"
-      />
-    </div>
-  </section>
+<SiteLayout title="Home" description={headline}>
+  <section class="hero">
+    <div class="container hero-inner">
+      <h1 class="hero-title">{headline}</h1>
 
-  <!-- ============ WHAT WE FOCUS ON ============ -->
-  <section class="band band-alt" aria-labelledby="focus-heading">
-    <div class="container">
-      <h2 id="focus-heading" class="section-heading">What we focus on</h2>
-      <ul class="focus-grid" role="list">
-        {
-          focusAreas.map((area) => (
-            <li class="focus-card card">
-              <h3>{area.title}</h3>
-              <p>{area.description}</p>
-            </li>
-          ))
-        }
-      </ul>
+      <div class="btn-group hero-actions">
+        <Button href="/about/" variant="primary">About Us</Button>
+        <Button href="/our-team/#contact" variant="secondary">Get in touch</Button>
+        <Button href="/media-news/" variant="secondary">Media/News</Button>
+      </div>
+
+      <div class="hero-media">
+        <Picture
+          src={heroPhoto}
+          alt="Aerial view of an empty outdoor hockey rink with blue boards, surrounded by snow"
+          formats={["avif", "webp"]}
+          widths={[480, 768, 1080, 1440, 1920, 2400]}
+          sizes="(min-width: 64rem) 60rem, 92vw"
+          loading="eager"
+          fetchpriority="high"
+        />
+      </div>
     </div>
   </section>
 </SiteLayout>
 
 <style>
-  .intro {
-    background: #ffffff; /* the logo file has a white background */
-    padding-block: clamp(var(--space-7), 7vw, var(--space-9));
+  .hero {
+    background: #ffffff;
+    padding-block: clamp(var(--space-7), 6vw, var(--space-9));
   }
 
-  .intro-inner {
+  .hero-inner {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    align-items: center;
-    gap: var(--space-7);
-  }
-
-  .intro-text {
-    display: grid;
+    justify-items: center;
     gap: var(--space-5);
+    text-align: center;
   }
 
-  .intro-text h1::after {
+  /* Spans the full content width (2 lines on desktop, 3 on tablets);
+     text-wrap: balance keeps the lines roughly even. */
+  .hero-title {
+    font-size: clamp(2rem, 1.3rem + 2.8vw, 3.5rem);
+    line-height: 1.1;
+    text-wrap: balance;
+  }
+
+  /* Phones: slightly smaller so the headline fits in 4 lines at 360px (3 at 414px). */
+  @media (max-width: 30rem) {
+    .hero-title {
+      font-size: 1.8rem;
+    }
+  }
+
+  .hero-title::after {
     content: "";
     display: block;
     width: 3.5rem;
     height: 4px;
-    margin-top: var(--space-3);
+    margin: var(--space-4) auto 0;
     border-radius: 2px;
     background: var(--blue-500);
   }
 
-  .intro-logo {
-    width: 320px;
+  .hero-actions {
+    justify-content: center;
+  }
+
+  /* Photo: same centre line and width rhythm as the text above, rounded to the
+     large-media radius, lifted with a soft shadow, and edged with a hairline so the
+     light image never bleeds into the white page. Fixed 3:2 ratio = no layout shift. */
+  .hero-media {
+    position: relative;
+    width: 100%;
+    max-width: 60rem;
+    margin-top: var(--space-5);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .hero-media::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    box-shadow: inset 0 0 0 1px rgb(33 37 41 / 0.08);
+    pointer-events: none;
+  }
+
+  .hero-media :global(picture) {
+    display: block;
+    border-radius: inherit;
+  }
+
+  .hero-media :global(img) {
+    display: block;
+    width: 100%;
     height: auto;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    border-radius: inherit;
+    background: var(--surface-alt); /* placeholder tone while the photo loads */
   }
 
-  .focus-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
-    gap: var(--space-5);
-  }
-
-  .focus-card {
-    padding: var(--space-5) var(--space-5) var(--space-6);
-    border-top: 4px solid var(--blue-500);
-  }
-
-  .focus-card h3 {
-    margin-bottom: var(--space-2);
-  }
-
-  @media (max-width: 48rem) {
-    .intro-inner {
-      grid-template-columns: 1fr;
-      gap: var(--space-5);
-    }
-
-    .intro-logo {
-      order: -1;
-      width: 200px;
-      margin-inline: auto;
+  @media (max-width: 40rem) {
+    .hero-media {
+      --radius-lg: 12px;
     }
   }
 </style>
