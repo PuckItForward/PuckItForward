@@ -122,17 +122,24 @@ const currentPath = Astro.url.pathname;
     background: var(--blue-500);
   }
 
-  @media (max-width: 40rem) {
+  /* Below ~860px the logo and five links no longer fit side by side, so they
+     stack; centre both so the stacked header stays balanced. */
+  @media (max-width: 54rem) {
     .header-inner {
       justify-content: center;
     }
 
     .nav-list {
       justify-content: center;
+    }
+  }
+
+  /* Phones: tighter links. */
+  @media (max-width: 40rem) {
+    .nav-list {
       gap: 0;
     }
 
-    /* Four links on one row on phones. */
     .nav-link {
       padding-inline: 0.375rem;
       font-size: 0.9375rem;
@@ -141,6 +148,13 @@ const currentPath = Astro.url.pathname;
     .nav-link::after {
       left: 0.375rem;
       right: 0.375rem;
+    }
+  }
+
+  /* Narrow phones: split the five links 3 + 2 rather than leaving one alone on a row. */
+  @media (max-width: 28rem) {
+    .nav-list {
+      max-width: 17rem;
     }
   }
 </style>

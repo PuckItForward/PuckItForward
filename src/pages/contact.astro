@@ -1,0 +1,40 @@
+---
+/**
+ * CONTACT US (at /contact/)
+ * The contact email is set in src/data/site.ts (contactEmail).
+ */
+import SiteLayout from "../layouts/SiteLayout.astro";
+import PageIntro from "../components/PageIntro.astro";
+import { site } from "../data/site";
+
+const email = site.contactEmail;
+---
+
+<SiteLayout
+  title="Contact Us"
+  description="Get in touch with PuckItForward to partner with us or learn more about our organization."
+>
+  <PageIntro title="Contact Us" />
+
+  <section class="band contact">
+    <div class="container">
+      <p class="lead">
+        If you would like to partner with us or would like more information about our
+        organization, please contact us{
+          email && (
+            <>
+              {" "}at <a href={`mailto:${email}`}>{email}</a>
+            </>
+          )
+        }.
+      </p>
+    </div>
+  </section>
+</SiteLayout>
+
+<style>
+  .contact a {
+    font-weight: 600;
+    overflow-wrap: anywhere;
+  }
+</style>

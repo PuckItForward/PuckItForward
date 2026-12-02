@@ -24,6 +24,7 @@ export const nav: NavItem[] = [
   { label: "About Us", href: "/about/" },
   { label: "Media/News", href: "/media-news/" },
   { label: "Our Team", href: "/our-team/" },
+  { label: "Contact Us", href: "/contact/" },
 ];
 
 export interface FocusArea {

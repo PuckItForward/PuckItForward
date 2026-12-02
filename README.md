@@ -3,7 +3,7 @@
 The PuckItForward website, built with [Astro](https://astro.build) as a static site and published with GitHub Pages.
 
 - **Live site:** https://puckitforward.github.io/
-- **Pages:** Home, About Us, Media/News, Our Team
+- **Pages:** Home, About Us, Media/News, Our Team, Contact Us
 
 > **This repository is public.** Anything committed, including its history, can be seen by anyone. Never commit personal email addresses, phone numbers, draft documents, or photos without consent.
 
@@ -18,7 +18,8 @@ The PuckItForward website, built with [Astro](https://astro.build) as a static s
 | Contact email, navigation, About Us focus cards | `src/data/site.ts` |
 | Home page headline, buttons and photo | `src/pages/index.astro` (photo file: `src/assets/hero/`) |
 | About Us page text | `src/pages/about.astro` |
-| Our Team page text / contact wording | `src/pages/our-team.astro` |
+| Our Team page text | `src/pages/our-team.astro` |
+| Contact Us page wording | `src/pages/contact.astro` (the email itself is `contactEmail` in `src/data/site.ts`) |
 | Colours, fonts, spacing | `src/styles/global.css` (the `:root` tokens at the top) |
 | Logos | `src/assets/brand/` |
 | Footer logos (add, remove or reorder) | `src/components/Footer.astro` (files in `src/assets/brand/`) |

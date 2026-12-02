@@ -2,16 +2,15 @@
 /**
  * OUR TEAM
  * Team members are edited in src/data/team.ts.
- * The contact email is set in src/data/site.ts (contactEmail).
+ * (The "Get in touch" section now lives on the Contact Us page: src/pages/contact.astro.)
  */
 import SiteLayout from "../layouts/SiteLayout.astro";
 import PageIntro from "../components/PageIntro.astro";
 import TeamMember from "../components/TeamMember.astro";
 import { team } from "../data/team";
-import { site } from "../data/site";
 ---
 
-<SiteLayout title="Our Team" description="Meet the people behind PuckItForward and find out how to get in touch.">
+<SiteLayout title="Our Team" description="Meet the people behind PuckItForward.">
   <PageIntro title="Our Team" lead="Meet the founders." />
 
   <section class="band" aria-label="Team members">
@@ -27,21 +26,6 @@ import { site } from "../data/site";
       </ul>
     </div>
   </section>
-
-  {
-    site.contactEmail && (
-      <section class="band band-alt contact" id="contact" aria-labelledby="contact-heading">
-        <div class="container">
-          <h2 id="contact-heading" class="section-heading">Get in touch</h2>
-          <p class="lead">
-            If you would like to partner with us or would like more information about our
-            organization, please contact us at{" "}
-            <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>.
-          </p>
-        </div>
-      </section>
-    )
-  }
 </SiteLayout>
 
 <style>
@@ -49,14 +33,5 @@ import { site } from "../data/site";
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
     gap: var(--space-5);
-  }
-
-  .contact {
-    scroll-margin-top: var(--space-4);
-  }
-
-  .contact a {
-    font-weight: 600;
-    overflow-wrap: anywhere;
   }
 </style>
