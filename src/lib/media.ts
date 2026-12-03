@@ -38,11 +38,17 @@ export function missingMediaMessage(fileName: string, where: string): string {
   ].join("\n");
 }
 
-/**
- * The `sizes` hint for a photo that fills one Media/News card. Keep it in step with the
- * grid in Feed.astro: full width on phones, two across from 48rem, three across from 64rem.
+/*
+ * `sizes` hints for photos in Media/News cards. Keep them in step with the grid in
+ * Feed.astro: full width on phones, two across (half the page each) from 48rem.
+ * The page stops widening at 70rem, where each card is about 32rem wide.
  */
-export const FEED_CARD_SIZES = "(max-width: 48rem) 100vw, (max-width: 64rem) 50vw, 22rem";
+
+/** A photo that fills a card's width. */
+export const FEED_CARD_SIZES = "(max-width: 48rem) 100vw, (max-width: 70rem) 50vw, 33rem";
+
+/** Photos shown two to a row inside a card. */
+export const FEED_CARD_PAIR_SIZES = "(max-width: 48rem) 50vw, (max-width: 70rem) 25vw, 15rem";
 
 /** Pick responsive widths that never exceed the original image width. */
 export function responsiveWidths(image: ImageMetadata, wanted: number[]): number[] {

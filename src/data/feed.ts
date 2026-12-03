@@ -57,7 +57,6 @@ addFeedItem({
 
 // ===================== ADD NEW ITEMS BELOW THIS LINE =====================
 
-
 addFeedItem({
   type: "news",
   title: "Youth-led initiative Puck It Forward donates $65K in used hockey gear",
@@ -66,5 +65,20 @@ addFeedItem({
   link: { url: "https://www.mississauga.com/news/youth-led-initiative-puck-it-forward-donates-65k-in-used-hockey-gear/article_06ce35af-d710-5ec9-bd4c-f547ef50cbed.html" },
   images: [
     { file: "mississauga-news.webp", alt: "Picture of founders next to PuckItForward sign." },
+  ],
+});
+
+
+
+addFeedItem({
+  type: "news",
+  title: "Equipment donation to Project Skate HC",
+  date: "2026-04-13",
+  summary: "We donated hockey gear to help more kids and families get on the ice!",
+  body: [
+    `"It means the world to not only us but also to the so many kids and families who would've never thought they could play hockey!" - Project Skate HC`,
+  ],
+  images: [
+    { file: "projectskatehc.jpg", alt: "Three people standing in front of a storage unit packed with donated hockey bags and goalie pads." },
   ],
 });

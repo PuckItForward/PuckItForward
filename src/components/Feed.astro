@@ -43,9 +43,8 @@ const EmptyHeading = headingLevel === 2 ? "h2" : "h3";
 }
 
 <style>
-  /* All items share one grid: full width on phones, two across on tablets,
-     three across (a third of the page each) on desktop.
-     If these breakpoints change, update FEED_CARD_SIZES in src/lib/media.ts too. */
+  /* All items share one grid: full width on phones, two across (half the page each) from
+     tablets up. If the breakpoint changes, update the photo sizes in src/lib/media.ts too. */
   .feed {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
@@ -55,12 +54,6 @@ const EmptyHeading = headingLevel === 2 ? "h2" : "h3";
   @media (min-width: 48rem) {
     .feed {
       grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-  }
-
-  @media (min-width: 64rem) {
-    .feed {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
     }
   }
 

@@ -2,7 +2,7 @@
 import { Picture } from "astro:assets";
 import type { NewsPost } from "../lib/feed";
 import { formatDate } from "../lib/date";
-import { FEED_CARD_SIZES, responsiveWidths } from "../lib/media";
+import { FEED_CARD_PAIR_SIZES, FEED_CARD_SIZES, responsiveWidths } from "../lib/media";
 import { withBase } from "../lib/url";
 
 interface Props {
@@ -14,7 +14,7 @@ const { post, headingLevel = 2 } = Astro.props;
 const Heading = headingLevel === 2 ? "h2" : "h3";
 const single = post.images.length === 1;
 // One photo fills the card's width; several photos sit two to a row.
-const sizes = single ? FEED_CARD_SIZES : "(max-width: 48rem) 50vw, (max-width: 64rem) 25vw, 11rem";
+const sizes = single ? FEED_CARD_SIZES : FEED_CARD_PAIR_SIZES;
 const wantedWidths = single ? [400, 640, 960] : [240, 400, 640];
 // Links to other websites open in a new tab; pages on this site open in the same tab.
 const linkAttrs = post.link?.external ? { target: "_blank", rel: "noopener" } : {};
@@ -66,7 +66,7 @@ const linkAttrs = post.link?.external ? { target: "_blank", rel: "noopener" } : 
 </article>
 
 <style>
-  /* A compact card: it takes one column of the feed grid (a third of the page on desktop). */
+  /* A compact card: it takes one column of the feed grid (half the page from tablets up). */
   .news {
     display: flex;
     flex-direction: column;
@@ -75,10 +75,14 @@ const linkAttrs = post.link?.external ? { target: "_blank", rel: "noopener" } : 
     padding: var(--space-5);
   }
 
+  /* Other headings use text-wrap: balance (global.css), which evens out line lengths and so
+     breaks early. Card titles fill each line instead, like paragraphs; "pretty" only stops a
+     single word from ending up alone on the last line. */
   .news-title {
     font-size: 1.25rem;
     font-weight: 700;
     line-height: 1.2;
+    text-wrap: pretty;
   }
 
   .news-date {
@@ -134,8 +138,8 @@ const linkAttrs = post.link?.external ? { target: "_blank", rel: "noopener" } : 
   }
 
   /* A single photo keeps its full shape (no cropping) and fills the card's width, but never
-     gets taller than 512px on phones (one column) or 320px in the two- and three-across grid
-     (48rem is the breakpoint in Feed.astro). A tall photo that ends up narrower is centred. */
+     gets taller than 512px on phones (one column) or 384px in the two-across grid (48rem is
+     the breakpoint in Feed.astro). A tall photo that ends up narrower is centred. */
   .news-images:not(.news-images-grid) figure :global(img) {
     width: auto;
     max-width: 100%;
@@ -145,7 +149,7 @@ const linkAttrs = post.link?.external ? { target: "_blank", rel: "noopener" } : 
 
   @media (min-width: 48rem) {
     .news-images:not(.news-images-grid) figure :global(img) {
-      max-height: 20rem;
+      max-height: 24rem;
     }
   }
 
