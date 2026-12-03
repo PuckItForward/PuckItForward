@@ -2,7 +2,7 @@
 import { Picture } from "astro:assets";
 import type { NewsPost } from "../lib/feed";
 import { formatDate } from "../lib/date";
-import { responsiveWidths } from "../lib/media";
+import { FEED_CARD_SIZES, responsiveWidths } from "../lib/media";
 import { withBase } from "../lib/url";
 
 interface Props {
@@ -13,9 +13,9 @@ interface Props {
 const { post, headingLevel = 2 } = Astro.props;
 const Heading = headingLevel === 2 ? "h2" : "h3";
 const single = post.images.length === 1;
-const sizes = single
-  ? "(max-width: 70rem) 100vw, 68rem"
-  : "(max-width: 40rem) 100vw, (max-width: 70rem) 50vw, 34rem";
+// One photo fills the card's width; several photos sit two to a row.
+const sizes = single ? FEED_CARD_SIZES : "(max-width: 48rem) 50vw, (max-width: 64rem) 25vw, 11rem";
+const wantedWidths = single ? [400, 640, 960] : [240, 400, 640];
 // Links to other websites open in a new tab; pages on this site open in the same tab.
 const linkAttrs = post.link?.external ? { target: "_blank", rel: "noopener" } : {};
 ---
@@ -54,7 +54,7 @@ const linkAttrs = post.link?.external ? { target: "_blank", rel: "noopener" } : 
             src={img.src}
             alt={img.alt}
             formats={["avif", "webp"]}
-            widths={responsiveWidths(img.src, [480, 800, 1200, 1600])}
+            widths={responsiveWidths(img.src, wantedWidths)}
             sizes={sizes}
             loading="lazy"
             decoding="async"
@@ -66,15 +66,19 @@ const linkAttrs = post.link?.external ? { target: "_blank", rel: "noopener" } : 
 </article>
 
 <style>
+  /* A compact card: it takes one column of the feed grid (a third of the page on desktop). */
   .news {
-    display: grid;
-    gap: var(--space-4);
-    padding: clamp(var(--space-5), 3vw, var(--space-6));
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    height: 100%;
+    padding: var(--space-5);
   }
 
   .news-title {
-    font-size: var(--text-h3);
+    font-size: 1.25rem;
     font-weight: 700;
+    line-height: 1.2;
   }
 
   .news-date {
@@ -85,14 +89,19 @@ const linkAttrs = post.link?.external ? { target: "_blank", rel: "noopener" } : 
     font-weight: 500;
   }
 
+  /* Grows to fill the card, so the link can sit at the bottom. */
   .news-text {
-    display: grid;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
     gap: var(--space-3);
+    font-size: 1rem;
+    line-height: 1.55;
   }
 
-  .news-summary {
-    font-size: var(--text-lead);
-    line-height: 1.55;
+  /* "Read more" links line up along the bottom of cards in the same row. */
+  .news-link {
+    margin-top: auto;
   }
 
   .news-link a {
@@ -106,13 +115,16 @@ const linkAttrs = post.link?.external ? { target: "_blank", rel: "noopener" } : 
     margin-inline-start: 0.2em;
   }
 
+  /* Photos show first, like the photo-only cards. The HTML keeps the title first,
+     so screen readers still start with the heading. */
   .news-images {
+    order: -1;
     display: grid;
     gap: var(--space-3);
   }
 
   .news-images-grid {
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   figure :global(img) {
@@ -121,11 +133,20 @@ const linkAttrs = post.link?.external ? { target: "_blank", rel: "noopener" } : 
     background: var(--surface-alt);
   }
 
-  /* A single image keeps its full shape (no cropping) but never gets taller than ~560px. */
+  /* A single photo keeps its full shape (no cropping) and fills the card's width, but never
+     gets taller than 512px on phones (one column) or 320px in the two- and three-across grid
+     (48rem is the breakpoint in Feed.astro). A tall photo that ends up narrower is centred. */
   .news-images:not(.news-images-grid) figure :global(img) {
     width: auto;
     max-width: 100%;
-    max-height: 35rem;
+    max-height: 32rem;
+    margin-inline: auto;
+  }
+
+  @media (min-width: 48rem) {
+    .news-images:not(.news-images-grid) figure :global(img) {
+      max-height: 20rem;
+    }
   }
 
   .news-images-grid figure :global(img) {

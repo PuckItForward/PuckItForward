@@ -2,7 +2,7 @@
 import { Picture } from "astro:assets";
 import type { ImageItem } from "../lib/feed";
 import { formatDate } from "../lib/date";
-import { responsiveWidths } from "../lib/media";
+import { FEED_CARD_SIZES, responsiveWidths } from "../lib/media";
 
 interface Props {
   item: ImageItem;
@@ -18,7 +18,7 @@ const hasCaption = Boolean(item.caption || item.date);
     alt={item.image.alt}
     formats={["avif", "webp"]}
     widths={responsiveWidths(item.image.src, [400, 640, 960])}
-    sizes="(max-width: 40rem) 100vw, (max-width: 70rem) 50vw, 22rem"
+    sizes={FEED_CARD_SIZES}
     loading="lazy"
     decoding="async"
   />

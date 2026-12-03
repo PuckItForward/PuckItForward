@@ -38,6 +38,12 @@ export function missingMediaMessage(fileName: string, where: string): string {
   ].join("\n");
 }
 
+/**
+ * The `sizes` hint for a photo that fills one Media/News card. Keep it in step with the
+ * grid in Feed.astro: full width on phones, two across from 48rem, three across from 64rem.
+ */
+export const FEED_CARD_SIZES = "(max-width: 48rem) 100vw, (max-width: 64rem) 50vw, 22rem";
+
 /** Pick responsive widths that never exceed the original image width. */
 export function responsiveWidths(image: ImageMetadata, wanted: number[]): number[] {
   const widths = wanted.filter((w) => w <= image.width);
