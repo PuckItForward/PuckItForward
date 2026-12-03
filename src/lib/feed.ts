@@ -13,6 +13,13 @@ export interface FeedImageInput {
   alt: string;
 }
 
+export interface FeedLinkInput {
+  /** A full web address starting with https://, or a page on this site such as "/our-team/". */
+  url: string;
+  /** Optional. Defaults to "Read more on <website>" (or "Read more" for a page on this site). */
+  text?: string;
+}
+
 /** A full news post: text plus one or more images. */
 export interface NewsPostInput {
   type: "news";
@@ -23,6 +30,8 @@ export interface NewsPostInput {
   summary: string;
   /** Optional extra paragraphs, one string per paragraph. */
   body?: string[];
+  /** Optional link, e.g. to a news article. Links to other websites open in a new tab. */
+  link?: FeedLinkInput;
   /** One or more images. */
   images: [FeedImageInput, ...FeedImageInput[]];
 }
@@ -48,6 +57,14 @@ export interface FeedImage {
   src: ImageMetadata;
 }
 
+export interface FeedLink {
+  /** A full http(s) web address, or a path on this site starting with "/". */
+  url: string;
+  text: string;
+  /** True for another website (opens in a new tab), false for a page on this site. */
+  external: boolean;
+}
+
 export interface NewsPost {
   type: "news";
   /** Stable id for #anchor links. */
@@ -56,6 +73,7 @@ export interface NewsPost {
   date: string;
   summary: string;
   body: string[];
+  link?: FeedLink;
   images: FeedImage[];
 }
 
@@ -78,9 +96,21 @@ function fail(message: string): never {
   throw new Error(`[Media/News feed] ${message}`);
 }
 
+/** An HTML tag such as <a href="...">, </a> or <br>. Plain text like "<3" or "x < y > z" does not match. */
+const HTML_TAG = /<\/?[a-z][a-z0-9-]*(?:\s[^<>]*)?\/?>/i;
+
 function requireText(value: unknown, field: string, where: string): string {
   if (typeof value !== "string" || value.trim() === "") {
     fail(`${where}: "${field}" is required and must be non-empty text.`);
+  }
+  // Text is shown exactly as typed, so HTML would appear on the page as code.
+  const tag = HTML_TAG.exec(value);
+  if (tag) {
+    const shown = tag[0].length > 60 ? `${tag[0].slice(0, 57)}...` : tag[0];
+    fail(
+      `${where}: "${field}" contains HTML code (${shown}). Text appears on the page exactly as typed, ` +
+        `so HTML would show up as code. To add a link, use link: { url: "https://...", text: "..." } instead.`,
+    );
   }
   return value.trim();
 }
@@ -113,6 +143,35 @@ function resolveImage(input: unknown, where: string): FeedImage {
   const src = resolveMedia(file);
   if (!src) fail(missingMediaMessage(file, where));
   return { file, alt, src };
+}
+
+function resolveLink(input: unknown, where: string): FeedLink {
+  if (!input || typeof input !== "object" || Array.isArray(input)) {
+    fail(`${where}: "link" must look like { url: "https://...", text: "Read the article" } (text is optional).`);
+  }
+  const { url: rawUrl, text: rawText } = input as { url?: unknown; text?: unknown };
+  const url = requireText(rawUrl, "link.url", where);
+  const text = optionalText(rawText, "link.text", where);
+
+  // A page on this site, e.g. "/our-team/". ("//example.com" would be another website.)
+  if (url.startsWith("/") && !url.startsWith("//")) {
+    return { url, text: text ?? "Read more", external: false };
+  }
+
+  let parsed: URL | undefined;
+  try {
+    parsed = new URL(url);
+  } catch {
+    parsed = undefined;
+  }
+  if (!parsed || (parsed.protocol !== "https:" && parsed.protocol !== "http:")) {
+    fail(
+      `${where}: "link.url" must be a full web address starting with https:// (or a page on this site ` +
+        `starting with /), e.g. "https://www.mississauga.com/news/..." (got ${JSON.stringify(url)}).`,
+    );
+  }
+  const website = parsed.hostname.replace(/^www\./, "");
+  return { url: parsed.href, text: text ?? `Read more on ${website}`, external: true };
 }
 
 function slugify(text: string): string {
@@ -170,6 +229,8 @@ export function createFeed() {
           body = input.body.map((p, i) => requireText(p, `body paragraph ${i + 1}`, where));
         }
 
+        const link = input.link === undefined ? undefined : resolveLink(input.link, where);
+
         if (!Array.isArray(input.images) || input.images.length === 0) {
           fail(`${where}: a news post needs at least one image in "images".`);
         }
@@ -182,6 +243,7 @@ export function createFeed() {
           date,
           summary,
           body,
+          ...(link !== undefined && { link }),
           images,
         });
         return;

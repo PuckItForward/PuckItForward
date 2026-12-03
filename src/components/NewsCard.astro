@@ -3,6 +3,7 @@ import { Picture } from "astro:assets";
 import type { NewsPost } from "../lib/feed";
 import { formatDate } from "../lib/date";
 import { responsiveWidths } from "../lib/media";
+import { withBase } from "../lib/url";
 
 interface Props {
   post: NewsPost;
@@ -15,6 +16,8 @@ const single = post.images.length === 1;
 const sizes = single
   ? "(max-width: 70rem) 100vw, 68rem"
   : "(max-width: 40rem) 100vw, (max-width: 70rem) 50vw, 34rem";
+// Links to other websites open in a new tab; pages on this site open in the same tab.
+const linkAttrs = post.link?.external ? { target: "_blank", rel: "noopener" } : {};
 ---
 
 <article class="news card" id={post.id} aria-labelledby={`${post.id}-title`}>
@@ -26,6 +29,21 @@ const sizes = single
   <div class="news-text">
     <p class="news-summary">{post.summary}</p>
     {post.body.map((paragraph) => <p>{paragraph}</p>)}
+    {
+      post.link && (
+        <p class="news-link">
+          <a href={withBase(post.link.url)} {...linkAttrs}>
+            {post.link.text}
+            {post.link.external && (
+              <>
+                <span class="news-link-icon" aria-hidden="true">↗</span>
+                <span class="visually-hidden">{" (opens in a new tab)"}</span>
+              </>
+            )}
+          </a>
+        </p>
+      )
+    }
   </div>
 
   <div class:list={["news-images", { "news-images-grid": !single }]}>
@@ -75,6 +93,17 @@ const sizes = single
   .news-summary {
     font-size: var(--text-lead);
     line-height: 1.55;
+  }
+
+  .news-link a {
+    font-weight: 600;
+    overflow-wrap: anywhere;
+  }
+
+  /* inline-block keeps the arrow out of the link underline. */
+  .news-link-icon {
+    display: inline-block;
+    margin-inline-start: 0.2em;
   }
 
   .news-images {

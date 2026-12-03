@@ -38,11 +38,14 @@ addFeedItem({
   date: "2027-02-14",                 // YYYY-MM-DD
   summary: "Opening paragraph, always shown.",
   body: ["Optional extra paragraph.", "Another one."],   // optional
+  link: { url: "https://www.example.com/bake-sale-story", text: "Read the full story" },   // optional
   images: [
     { file: "2027-02-bake-sale-1.jpg", alt: "Students behind a table of baked goods" },
   ],
 });
 ```
+
+The optional `link` shows as a link at the end of the post's text, for example to a news article about the event. `text` is optional too. Without it, the link reads "Read more on example.com", using the website's name. Links to other websites open in a new tab. You can also link to a page on this site, e.g. `url: "/our-team/"`.
 
 A single photo (no article text):
 
@@ -61,6 +64,8 @@ Rules the build checks for you:
 - The `file` must exist in `src/assets/media/` with exactly that name (jpg, jpeg, png, webp, or avif).
 - Dates must be real dates written as `YYYY-MM-DD`.
 - A news post needs a title, date, summary, and at least one image.
+- A `link` must be a full web address starting with `https://` (or `/` for a page on this site).
+- Text is shown exactly as typed, so HTML such as `<a href="...">` isn't allowed in titles, summaries, paragraphs or captions. Use `link` instead.
 
 If something is wrong, the build stops with a message naming the `addFeedItem` call to fix. The live site keeps the previous version until it is fixed.
 
