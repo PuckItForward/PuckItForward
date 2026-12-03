@@ -2,13 +2,15 @@
 /**
  * ABOUT US (at /about/)
  * Edit the wording inside the clearly marked sections below.
- * The three "What we focus on" cards are edited in src/data/site.ts.
+ * Each section's content goes between its <AboutSection> tags. The section headings,
+ * their order, and the About Us dropdown in the header come from aboutSections in
+ * src/data/site.ts.
  */
 import { Image } from "astro:assets";
 import logo from "../assets/brand/puckitforward-logo.jpg";
 import SiteLayout from "../layouts/SiteLayout.astro";
 import Button from "../components/Button.astro";
-import { focusAreas } from "../data/site";
+import AboutSection from "../components/AboutSection.astro";
 ---
 
 <SiteLayout
@@ -44,22 +46,30 @@ import { focusAreas } from "../data/site";
     </div>
   </section>
 
-  <!-- ============ WHAT WE FOCUS ON ============ -->
-  <section class="band band-alt" aria-labelledby="focus-heading">
-    <div class="container">
-      <h2 id="focus-heading" class="section-heading">What we focus on</h2>
-      <ul class="focus-grid" role="list">
-        {
-          focusAreas.map((area) => (
-            <li class="focus-card card">
-              <h3>{area.title}</h3>
-              <p>{area.description}</p>
-            </li>
-          ))
-        }
-      </ul>
-    </div>
-  </section>
+  <!-- ============ WHO WE ARE ============ -->
+  <AboutSection id="who-we-are">
+    <!-- Content coming soon. -->
+  </AboutSection>
+
+  <!-- ============ OUR STORY ============ -->
+  <AboutSection id="our-story">
+    <!-- Content coming soon. -->
+  </AboutSection>
+
+  <!-- ============ HOW WE WORK ============ -->
+  <AboutSection id="how-we-work">
+    <!-- Content coming soon. -->
+  </AboutSection>
+
+  <!-- ============ OUR IMPACT ============ -->
+  <AboutSection id="our-impact">
+    <!-- Content coming soon. -->
+  </AboutSection>
+
+  <!-- ============ PARTNERSHIPS ============ -->
+  <AboutSection id="partnerships">
+    <!-- Content coming soon. -->
+  </AboutSection>
 </SiteLayout>
 
 <style>
@@ -95,19 +105,10 @@ import { focusAreas } from "../data/site";
     height: auto;
   }
 
-  .focus-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
-    gap: var(--space-5);
-  }
-
-  .focus-card {
-    padding: var(--space-5) var(--space-5) var(--space-6);
-    border-top: 4px solid var(--blue-500);
-  }
-
-  .focus-card h3 {
-    margin-bottom: var(--space-2);
+  /* Dropdown links glide to their section instead of jumping
+     (turned off automatically for visitors who prefer reduced motion). */
+  :global(html) {
+    scroll-behavior: smooth;
   }
 
   @media (max-width: 48rem) {

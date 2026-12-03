@@ -5,6 +5,9 @@ import { nav, site } from "../data/site";
 import { isCurrentPath, withBase } from "../lib/url";
 
 const currentPath = Astro.url.pathname;
+
+/** "About Us" → "about-us-menu": the id that ties a dropdown button to its menu. */
+const menuId = (label: string) => `${label.toLowerCase().replace(/[^a-z0-9]+/g, "-")}-menu`;
 ---
 
 <header class="site-header">
@@ -19,8 +22,10 @@ const currentPath = Astro.url.pathname;
         {
           nav.map((item) => {
             const current = isCurrentPath(currentPath, item.href);
+            const children = item.children ?? [];
+            const hasMenu = children.length > 0;
             return (
-              <li>
+              <li class:list={[{ "has-submenu": hasMenu }]}>
                 <a
                   class="nav-link"
                   href={withBase(item.href)}
@@ -28,6 +33,44 @@ const currentPath = Astro.url.pathname;
                 >
                   {item.label}
                 </a>
+                {hasMenu && (
+                  <>
+                    <button
+                      type="button"
+                      class="submenu-toggle"
+                      aria-expanded="false"
+                      aria-controls={menuId(item.label)}
+                      aria-label={`${item.label} sections`}
+                    >
+                      <svg
+                        class="submenu-chevron"
+                        width="12"
+                        height="12"
+                        viewBox="0 0 12 12"
+                        aria-hidden="true"
+                        focusable="false"
+                      >
+                        <path
+                          d="M2.5 4.5 6 8l3.5-3.5"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="1.75"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        />
+                      </svg>
+                    </button>
+                    <ul class="submenu" id={menuId(item.label)} role="list">
+                      {children.map((child) => (
+                        <li>
+                          <a class="submenu-link" href={withBase(child.href)}>
+                            {child.label}
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  </>
+                )}
               </li>
             );
           })
@@ -36,6 +79,48 @@ const currentPath = Astro.url.pathname;
     </nav>
   </div>
 </header>
+
+<script>
+  // Dropdown menus in the main navigation. With a mouse they open on hover (pure CSS);
+  // the chevron button opens them for touch screens and keyboards.
+  const menus = document.querySelectorAll<HTMLLIElement>(".has-submenu");
+
+  for (const menu of menus) {
+    const toggle = menu.querySelector<HTMLButtonElement>(".submenu-toggle");
+    if (!toggle) continue;
+
+    const setOpen = (open: boolean) => {
+      menu.toggleAttribute("data-open", open);
+      toggle.setAttribute("aria-expanded", String(open));
+    };
+
+    toggle.addEventListener("click", () => setOpen(!menu.hasAttribute("data-open")));
+
+    // Escape closes the menu and puts focus back on its button.
+    menu.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && menu.hasAttribute("data-open")) {
+        setOpen(false);
+        toggle.focus();
+      }
+    });
+
+    // Close once keyboard focus moves somewhere outside the menu.
+    menu.addEventListener("focusout", (event) => {
+      const next = event.relatedTarget;
+      if (next instanceof Node && !menu.contains(next)) setOpen(false);
+    });
+
+    // Close after a section is chosen: on the About Us page the link only scrolls.
+    for (const link of menu.querySelectorAll(".submenu a")) {
+      link.addEventListener("click", () => setOpen(false));
+    }
+
+    // Close when the visitor taps or clicks anywhere else on the page.
+    document.addEventListener("pointerdown", (event) => {
+      if (event.target instanceof Node && !menu.contains(event.target)) setOpen(false);
+    });
+  }
+</script>
 
 <style>
   .site-header {
@@ -122,6 +207,118 @@ const currentPath = Astro.url.pathname;
     background: var(--blue-500);
   }
 
+  /* --- Dropdown (About Us) ----------------------------------------------- */
+  .has-submenu {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+
+  /* The chevron button sits right after the link, so the link gives up its right padding. */
+  .has-submenu > .nav-link {
+    padding-right: 0;
+  }
+
+  .has-submenu > .nav-link::after {
+    right: 0;
+  }
+
+  .submenu-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    min-height: 44px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--charcoal);
+    cursor: pointer;
+  }
+
+  .submenu-toggle:hover {
+    color: var(--blue-700);
+  }
+
+  .submenu-chevron {
+    transition: transform 150ms ease;
+  }
+
+  .submenu {
+    --submenu-x: 0px;
+    position: absolute;
+    top: calc(100% + var(--space-1));
+    /* Lines the menu's text up with the "About Us" text above it. */
+    left: calc(-1 * var(--space-2) - 1px);
+    z-index: 50;
+    min-width: 12rem;
+    padding: var(--space-2);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-lg);
+    opacity: 0;
+    visibility: hidden;
+    transform: translate(var(--submenu-x), -4px);
+    transition:
+      opacity 150ms ease,
+      transform 150ms ease,
+      visibility 0s linear 150ms;
+  }
+
+  /* Invisible strip over the small gap, so the menu stays open while the pointer moves onto it. */
+  .submenu::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 100%;
+    height: calc(var(--space-1) + 1px);
+  }
+
+  .has-submenu[data-open] .submenu {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(var(--submenu-x), 0);
+    transition-delay: 0s;
+  }
+
+  .has-submenu[data-open] .submenu-chevron {
+    transform: rotate(180deg);
+  }
+
+  /* Open on hover only for real pointers, so a tap on a touch screen doesn't leave it stuck open. */
+  @media (hover: hover) {
+    .has-submenu:hover .submenu {
+      opacity: 1;
+      visibility: visible;
+      transform: translate(var(--submenu-x), 0);
+      transition-delay: 0s;
+    }
+
+    .has-submenu:hover .submenu-chevron {
+      transform: rotate(180deg);
+    }
+  }
+
+  .submenu-link {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding: var(--space-2) var(--space-3);
+    border-radius: calc(var(--radius) - 2px);
+    color: var(--charcoal);
+    font-weight: 500;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .submenu-link:hover,
+  .submenu-link:focus-visible {
+    background: var(--surface-alt);
+    color: var(--blue-700);
+  }
+
   /* Below ~860px the logo and five links no longer fit side by side, so they
      stack; centre both so the stacked header stays balanced. */
   @media (max-width: 54rem) {
@@ -134,7 +331,7 @@ const currentPath = Astro.url.pathname;
     }
   }
 
-  /* Phones: tighter links. */
+  /* Phones: tighter links, and the dropdown is centred under its tab so it stays on screen. */
   @media (max-width: 40rem) {
     .nav-list {
       gap: 0;
@@ -149,10 +346,19 @@ const currentPath = Astro.url.pathname;
       left: 0.375rem;
       right: 0.375rem;
     }
+
+    .submenu-toggle {
+      width: 1.75rem;
+    }
+
+    .submenu {
+      --submenu-x: -50%;
+      left: 50%;
+    }
   }
 
   /* Narrow phones: split the five links 3 + 2 rather than leaving one alone on a row. */
-  @media (max-width: 28rem) {
+  @media (max-width: 30rem) {
     .nav-list {
       max-width: 17rem;
     }

@@ -1,0 +1,30 @@
+---
+/**
+ * One section of the About Us page. Its heading comes from `aboutSections` in
+ * src/data/site.ts, the same list the About Us dropdown is built from, so the
+ * heading and the dropdown link always match. Put the content between the tags.
+ */
+import { aboutSections } from "../data/site";
+
+interface Props {
+  /** The section's id from `aboutSections` in src/data/site.ts, e.g. "our-story". */
+  id: string;
+}
+
+const { id } = Astro.props;
+const index = aboutSections.findIndex((section) => section.id === id);
+const section = aboutSections[index];
+if (!section) {
+  throw new Error(`About Us section "${id}" is not listed in aboutSections in src/data/site.ts.`);
+}
+
+// Bands alternate grey and white, starting with grey under the white intro.
+const alt = index % 2 === 0;
+---
+
+<section id={id} class:list={["band", { "band-alt": alt }]} aria-labelledby={`${id}-heading`}>
+  <div class="container">
+    <h2 id={`${id}-heading`} class="section-heading">{section.title}</h2>
+    <slot />
+  </div>
+</section>
